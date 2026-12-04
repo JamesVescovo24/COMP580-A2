@@ -1,0 +1,20 @@
+{
+  "dataset": "tickets",
+  "configuration": "task-only",
+  "tid": "T-295009",
+  "sequence": 5,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 10,
+  "model_requests": 11,
+  "input_tokens": 63408,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.0,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 12.85801377200005,
+  "task_lookup_seconds": 0.0005482610013132216,
+  "task_index_update_seconds": 0.0006625999994867016
+}

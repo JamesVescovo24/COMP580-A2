@@ -1,0 +1,9 @@
+dataset,configuration,tid,sequence,passed,agent_invoked,reused_from,similarity,tool_calls,model_requests,input_tokens,requests_missing_input_usage,content_processing_seconds,folded_outputs,tool_result_chars_saved,elapsed_seconds,task_lookup_seconds,task_index_update_seconds
+hosts,baseline,T-f79c5b,1,True,True,,,12,13,57357,0,0.0,0,0,16.859310191999995,0.0,0.0
+hosts,baseline,T-cfd279,2,True,True,,,9,10,32509,0,0.0,0,0,64.702218604,0.0,0.0
+hosts,task-only,T-f79c5b,1,True,True,,,10,11,57760,0,0.0,0,0,50.926809499,0.00042578599999387734,0.0008450310000114314
+hosts,task-only,T-cfd279,2,True,True,,,8,9,23762,0,0.0,0,0,9.961915879000003,0.0002427569999952084,0.00019974500000330409
+hosts,content-only,T-f79c5b,1,True,True,,,10,11,34915,0,0.04469476899998881,0,0,60.29542010399999,0.0,0.0
+hosts,content-only,T-cfd279,2,True,True,,,11,12,109384,0,0.1480429829999821,0,0,13.236176519999958,0.0,0.0
+hosts,combined,T-f79c5b,1,True,True,,,11,12,42662,0,0.0289218939998932,0,0,44.81205183100002,0.00017099600000847204,0.00021894099995733995
+hosts,combined,T-cfd279,2,True,True,,,7,8,20015,0,0.027458727000066574,0,0,9.578749326000036,0.00018117100000836217,0.00030949400002100447

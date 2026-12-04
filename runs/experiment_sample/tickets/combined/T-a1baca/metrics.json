@@ -1,0 +1,20 @@
+{
+  "dataset": "tickets",
+  "configuration": "combined",
+  "tid": "T-a1baca",
+  "sequence": 2,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 10,
+  "model_requests": 11,
+  "input_tokens": 46370,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.054643872999804444,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 12.817960731999847,
+  "task_lookup_seconds": 0.000590383000599104,
+  "task_index_update_seconds": 0.0006205440004123375
+}

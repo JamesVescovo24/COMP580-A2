@@ -1,0 +1,20 @@
+{
+  "history_index_build_seconds": 0.08114421699997365,
+  "resume_setup_seconds": 1.403322118999938,
+  "interruptions": [
+    {
+      "dataset": "hosts",
+      "configuration": "combined",
+      "tid": "T-cfd279",
+      "reason": "http_429",
+      "elapsed_seconds": 36.257272074000014,
+      "tool_calls": 5,
+      "model_requests": 6,
+      "input_tokens": 9227,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.027419743999928414,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}

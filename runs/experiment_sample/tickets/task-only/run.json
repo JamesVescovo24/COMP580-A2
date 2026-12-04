@@ -1,0 +1,34 @@
+{
+  "history_index_build_seconds": 0.07791173999976309,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "tickets",
+      "configuration": "task-only",
+      "tid": "T-c24ed9",
+      "reason": "http_429",
+      "elapsed_seconds": 52.17464401500001,
+      "tool_calls": 11,
+      "model_requests": 12,
+      "input_tokens": 48278,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "tickets",
+      "configuration": "task-only",
+      "tid": "T-a1baca",
+      "reason": "http_429",
+      "elapsed_seconds": 41.771950427000775,
+      "tool_calls": 4,
+      "model_requests": 5,
+      "input_tokens": 9395,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}

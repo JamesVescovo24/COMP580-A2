@@ -1,0 +1,20 @@
+{
+  "dataset": "hosts",
+  "configuration": "task-only",
+  "tid": "T-cfd279",
+  "sequence": 2,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 8,
+  "model_requests": 9,
+  "input_tokens": 23762,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.0,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 9.961915879000003,
+  "task_lookup_seconds": 0.0002427569999952084,
+  "task_index_update_seconds": 0.00019974500000330409
+}

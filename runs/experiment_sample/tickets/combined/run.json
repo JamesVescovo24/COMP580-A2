@@ -1,0 +1,20 @@
+{
+  "history_index_build_seconds": 0.0892459360002249,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "tickets",
+      "configuration": "combined",
+      "tid": "T-295009",
+      "reason": "http_429",
+      "elapsed_seconds": 39.35092762600107,
+      "tool_calls": 7,
+      "model_requests": 8,
+      "input_tokens": 22848,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.024274260000311187,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}
