@@ -4,6 +4,7 @@ Run from the assignment repository root; uses no API credentials or requests.
 """
 import argparse
 import csv
+import hashlib
 import importlib
 import json
 import math
@@ -29,6 +30,43 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def archive_fingerprint(root, paths, newline):
+    """Recreate the original WSL checkout's text bytes and path ordering."""
+    digest = hashlib.sha256()
+    for name, path in sorted((path.relative_to(root).as_posix(), path) for path in paths):
+        data = path.read_bytes()
+        if b'\0' not in data[:8000]:  # Preserve binary fixtures as-is.
+            data = data.replace(b'\r\n', b'\n').replace(b'\n', newline)
+        digest.update(name.encode('utf-8') + b'\0' + hashlib.sha256(data).digest())
+    return digest.hexdigest()
+
+
+def verify_manifest(recorded, current, root, inputs):
+    def verify_hash(record, local, field, folder, paths, newline):
+        if record[field] != local[field]:
+            require(record[field] == archive_fingerprint(folder, paths, newline),
+                    f'Manifest fingerprint mismatch: {field} in {folder}')
+            record[field] = local[field]
+
+    source = root / 'assignment2'
+    harness = root.parent / 'Spartacus' / 'spartacus'
+    require(current['harness_sha256'] is not None, 'Sibling Spartacus checkout missing')
+    # The archived run used LF for the implementation and CRLF for the harness
+    # and dataset text files. Verify those hashes before using local hashes for replay.
+    verify_hash(recorded, current, 'implementation_sha256', source, (source / name for name in (
+        'minhash.py', 'policy.py', 'content.py', 'experiment.py',
+    )), b'\n')
+    verify_hash(recorded, current, 'harness_sha256', harness, harness.glob('*.py'), b'\r\n')
+    for name, (dataset, _) in inputs.items():
+        original = recorded['datasets'][name]
+        local = current['datasets'][name]
+        verify_hash(original, local, 'public_inputs_sha256', dataset, [dataset / 'verify.py', *(
+            path for path in (dataset / 'env').rglob('*') if path.is_file()
+        )], b'\r\n')
+        original['path'] = local['path']
+    require(recorded == current, 'Manifest mismatch: model, prompt, thresholds or task selection')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repo-root',type=Path,default=Path.cwd())
@@ -50,12 +88,8 @@ def main():
     settings=SimpleNamespace(model=manifest['model'],task_threshold=manifest['task_threshold'],content_threshold=manifest['content_threshold'])
     inputs=e._load_inputs(root/'assignment2'/'datasets',datasets,limit)
     relocated=e._manifest(settings,inputs)
-    # Only machine-specific dataset paths may differ. Check every other field.
-    for d in datasets:
-        manifest['datasets'][d]['path']=relocated['datasets'][d]['path']
-    require(manifest==relocated,'Manifest mismatch: inputs, model, prompt, thresholds, implementation or harness')
-    require(relocated['harness_sha256'] is not None,'Sibling Spartacus checkout missing')
-    print('PASS: manifest, implementation, harness and public dataset fingerprints match (after path relocation)')
+    verify_manifest(manifest, relocated, root, inputs)
+    print('PASS: manifest, implementation, harness and public dataset fingerprints match (accounting for checkout format)')
     for r in rows:
         d,c,t=(r[k] for k in ('dataset','configuration','tid'))
         folder=run/d/c/t; metric=read_json(folder/'metrics.json');answer=read_json(folder/'answer.json')

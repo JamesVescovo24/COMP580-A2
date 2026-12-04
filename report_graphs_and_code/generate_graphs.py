@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate five assignment-report figures from saved, completed experiments.
 
-Place in the Assignment2_COMP_580 root. No API requests or source changes.
+Run from the assignment repository root. No API requests or source changes.
 Requires matplotlib. Threshold analysis replays the task policy against fixed
 saved task-only fallback answers; it is NOT a new end-to-end model experiment.
 """

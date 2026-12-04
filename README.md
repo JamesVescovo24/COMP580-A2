@@ -1,156 +1,90 @@
-# COMP 480/580 — Assignment 2: MinHash for Efficient Agent Trajectories
+# COMP 480/580 Assignment 2: MinHash for Efficient Agent Trajectories
 
-In this assignment, you will explore whether **MinHash** can improve the efficiency of an AI agent by identifying and reusing previously processed information without compromising task correctness.
+This project compares a Spartacus agent with and without task-level and content-level MinHash reuse. The saved experiment uses `gemini-3.5-flash-lite` on five tasks each from `tickets`, `citations`, `hosts`, `configs`, `code`, `threads`, `revisions`, and `logs`. Each configuration sees the same 40 tasks in the same order.
 
-The goal is simple:
+## Setup
 
-> **Use MinHash to reduce redundant agent computation, tool calls, input-token usage, and task completion time while preserving verified task accuracy.**
+From the repository root, use Linux or Ubuntu on WSL with Python 3.13 or later. The experiment and audit use the standard library. The live agent uses Bash and other Unix command-line tools.
 
-You will use this repository and the [Spartacus agentic harness](https://github.com/sahiljoshi515/Spartacus). The tasks, evaluation datasets, and verifiers are already provided.
+Keep the supplied Spartacus checkout in a sibling directory named `Spartacus`. If you need a fresh copy, run these commands from the assignment repository root.
 
-## Repository Structure
-
-Each dataset follows this structure:
-
-```text
-datasets/<dataset_name>/
-├── env/
-│   ├── INSTRUCTIONS.md
-│   ├── history.jsonl
-│   └── incoming/
-│       ├── <task_id>.json
-│       └── ...
-├── hidden/
-│   └── labels.json
-├── verify.py
-├── README.md
-└── MANIFEST.json
+```bash
+git clone https://github.com/sahiljoshi515/Spartacus.git ../Spartacus
+git -C ../Spartacus checkout --detach 711db625b3513a34c6521010ea64a35635825b5a
+python3 -m assignment2.experiment --help
 ```
 
-- `env/INSTRUCTIONS.md` contains the dataset-specific task instructions.
-- `env/history.jsonl` contains previously completed tasks and their verified answers.
-- `env/incoming/` contains new tasks the agent must solve.
-- `verify.py` deterministically checks whether the generated `answer.json` is correct.
-- `hidden/` contains ground-truth information for evaluation. **Neither the agent nor your MinHash implementation may access it to determine answers. We will check this during grading!**
+The pinned revision is the harness used in the saved experiment. The assignment checkout itself can have any name.
 
-The agent may use tools such as `read_file`, `grep`, `list_files`, and `bash` to solve each task. Its output must follow the dataset-specific `answer.json` format; different datasets may require different fields.
+## Verify the saved results and rebuild the figures
 
-## Datasets
+The reported run is stored in [`runs/experiment_sample`](runs/experiment_sample). The audit verifies all 160 saved answers against the dataset verifiers, reconciles the metrics, and regenerates the four report tables in a temporary copy. It checks the archived fingerprints across checkout paths and line endings.
 
-There are **10 datasets**, divided into two categories:
+```bash
+python3 verify_experiment.py --run-dir runs/experiment_sample
+```
 
-**Record-based datasets** focus primarily on identifying previously solved tasks and safely reusing their answers:
+For a checkout on a Windows drive, run the saved-run audit in PowerShell with `python` in place of `python3` to avoid slower filesystem access through WSL.
 
-- `tickets` — technical support resolutions.
-- `bugs` — software components and root causes.
-- `docs` — document classification and duplicate identification.
-- `citations` — bibliographic verification.
+The audit and figure generator require no Gemini key. Install Matplotlib once to rebuild the five figures and the task-threshold replay.
 
-**Corpus-based datasets** also contain related files that may produce repeated or near-duplicate tool outputs:
+```bash
+python3 -m venv ../comp580-a2-venv
+../comp580-a2-venv/bin/python -m pip install matplotlib==3.10.8
+../comp580-a2-venv/bin/python generate_graphs.py --run-dir runs/experiment_sample --output-dir runs/rebuilt_figures
+```
 
-- `hosts` — host inventory snapshots.
-- `configs` — configuration differences across environments.
-- `code` — similar source-code files and implementation errors.
-- `threads` — email conversations.
-- `revisions` — document version changes.
-- `logs` — system logs and incidents.
+On Ubuntu, install `python3-venv` if Python reports that `ensurepip` is unavailable.
 
-For the experimental evaluation, **use 8 datasets of your choice** from the 10 provided, and identify them in your report.
+The [saved figures](report_graphs_and_code/report_figures) include PNG and PDF copies. Figure 2 replays task-policy decisions using saved verified fallback answers. It measures how the task threshold affects LSH candidates and accepted reuse.
 
-## Task
+## Reproduce the live experiment
 
-First, establish a **baseline** by running the original agent on the tasks without MinHash-based optimizations. The agent should use the provided instructions and tools, produce `answer.json`, and be evaluated by the corresponding `verify.py`.
+For live runs, put a Gemini key with quota for `gemini-3.5-flash-lite` in a local `.env` file in the repository root, or set `SPARTACUS_API_KEY` in the current shell. Git ignores `.env`.
 
-Next, implement two MinHash-based optimizations:
+```dotenv
+SPARTACUS_API_KEY=your-key-here
+```
 
-### 1. Implement MinHash and LSH (`minhash.py`)
+Run a two-task pilot across all four configurations.
 
-Implement a MinHash-based similarity search method using **three-word shingles** and **128 hash functions**.
+```bash
+python3 -m assignment2.experiment --output-dir runs/reproduction_pilot --datasets hosts --task-limit 2
+```
 
-For a set of shingles, each MinHash signature component records the minimum hash value under one hash function. The fraction of matching components between two signatures estimates their Jaccard similarity:
+Run the same evaluation as the saved experiment. Use a fresh output directory.
 
-$J(A,B) = \frac{|A \cap B|}{|A \cup B|}.$
+```bash
+python3 -m assignment2.experiment --output-dir runs/reproduction \
+  --datasets tickets citations hosts configs code threads revisions logs \
+  --configs baseline task-only content-only combined --task-limit 5 \
+  --model gemini-3.5-flash-lite --task-threshold 0.8 --content-threshold 0.7 \
+  --quota-retries 2 --quota-wait-seconds 120
+```
 
-Use **locality-sensitive hashing (LSH)** to efficiently retrieve potentially similar items. You may use standard hashing libraries, but **you must implement the MinHash logic yourself**.
+| Configuration | Task reuse | Content reuse |
+| --- | --- | --- |
+| `baseline` | Off | Off |
+| `task-only` | On | Off |
+| `content-only` | Off | On |
+| `combined` | On | On |
 
-### 2. Task-Level Reuse (`policy.py`)
+For the full benchmark on all incoming tasks across the same eight datasets, omit `--task-limit` and choose a separate output directory. To run one configuration at a time, pass one value to `--configs` per invocation. Keep the remaining experiment settings and output directory the same, and use one process per output directory.
 
-Before invoking the agent, compare an incoming task against previously verified tasks using your MinHash-based search method.
+To resume an interrupted run, rerun the same command from the original checkout path. The runner checks the saved manifest, including absolute dataset paths, and continues from completed checkpoints. After a rename or move, use a fresh output directory for live runs. Use the offline audit above for the archived sample. For runs created in the current checkout, append `--reports-only` to the original command to refresh tables from checkpoints.
 
-- If a sufficiently similar **and valid** match is found, reuse its verified answer without invoking the agent.
-- Otherwise, execute the agent normally.
-- Index newly generated answers **only after successful verification**.
+Live model responses and runtimes can vary. MinHash signatures are deterministic, and the runner selects tasks in sequence order.
 
-Your method must distinguish genuine duplicates from **hard negatives**: tasks that look similar but require different answers. High MinHash similarity alone does not guarantee that answer reuse is safe.
+## Read the outputs
 
-### 3. Content-Level Reuse (`content.py`)
+| File | Contents |
+| --- | --- |
+| `manifest.json` | Model, prompt, thresholds, selected tasks, and input and implementation fingerprints |
+| `<dataset>/<configuration>/<tid>/answer.json` | Submitted answer for the dataset verifier |
+| `tasks.csv` | Verifier verdict, reuse decision, tool calls, model requests, provider-reported input tokens, and timings |
+| `summary.csv`, `summary.md` | Per-dataset and aggregate comparisons against baseline |
+| `interruptions.csv` | Attempts interrupted by Gemini HTTP 429 |
 
-During agent execution, identify repeated or near-duplicate outputs returned by tools. Instead of repeatedly passing similar content to the model, reuse previously observed information and provide **only the exact differences** when this is safe and useful.
+Completion time includes task work and MinHash overhead. Interrupted attempts are recorded separately. Completion time excludes quota waits. Compare configurations using rows where `tasks_completed` equals `tasks_expected`.
 
-Your implementation must preserve answer-critical information, including **numerical values, identifiers, and configuration changes**. If reuse is unsafe or provides insufficient savings, return the **original tool output**.
-
-You should ideally implement these optimizations in just the three Python files above. **The provided agentic harness, datasets, and verifiers should remain unchanged.**
-
-## Experiments
-
-Evaluate these **four configurations** on the same tasks:
-
-1. **Baseline:** Original agent without MinHash.
-2. **Task-level reuse only.**
-3. **Content-level reuse only.**
-4. **Combined reuse:** Both task-level and content-level reuse.
-
-Use the **same model, prompts, tasks, and execution settings** for a fair comparison. Report the following metrics:
-
-- **Task accuracy:** Percentage of tasks that pass the deterministic verifier.
-- **Tool calls:** Number of tool calls made by the agent.
-- **Model requests:** Number of model invocations.
-- **Input-token usage:** Total input tokens processed by the model.
-- **Total completion time:** End-to-end time per task or evaluation run, **including MinHash lookup and content-processing overhead**.
-
-Present appropriate **plots or tables** that demonstrate the trade-off between efficiency and correctness. Useful analyses include accuracy versus token savings, the effect of similarity thresholds, performance across datasets, and MinHash overhead versus time saved.
-
-**The goal is not simply to maximize reuse:** An incorrect answer caused by unsafe reuse is a failure, even if it reduces token usage or tool calls.
-
-## Questions to Answer in Your Report
-
-1. **When is task reuse beneficial?** Which tasks are most suitable for MinHash-based reuse, and when can a duplicate eliminate agent execution entirely?
-2. **Is high similarity sufficient for safe reuse?** Give an example of a hard negative and explain how your method avoids reusing the wrong answer.
-3. **How does the similarity threshold affect performance?** Discuss the trade-off between detecting more duplicates and incorrectly matching hard negatives. Is one threshold appropriate for every dataset?
-4. **When is content-level reuse effective?** Identify a dataset where it reduces token usage and explain why it may help less on another dataset.
-5. **Which optimization is more valuable?** Compare task-level and content-level reuse in accuracy, token savings, tool calls, and completion time. When would you prefer each one?
-6. **What are the limitations of MinHash for agents?** Discuss when lexical similarity fails to capture task equivalence or when MinHash overhead outweighs the savings. Suggest one improvement.
-
-Use experimental evidence and concrete examples wherever appropriate.
-
-## Reproducibility
-
-Your submitted implementation must reproduce the reported experiments without manual intervention.
-
-- Use fixed random seeds whenever applicable.
-- Include the **exact commands** needed to reproduce your experiments in the report.
-- Ensure your code works with the provided agentic harness and evaluation scripts **without modifying them**.
-- Do not hard-code task answers or access hidden evaluation labels to determine answers.
-
-**We will independently execute your implementation on the provided and additional held-out tasks.**
-
-## Grading (100 Points)
-
-| Component | Points |
-|---|---:|
-| MinHash implementation | 20 |
-| Task-level reuse and correctness | 25 |
-| Content-level reuse and correctness | 25 |
-| Experimental evaluation | 15 |
-| Report and discussion | 10 |
-| Code quality and reproducibility | 5 |
-| **Total** | **100** |
-
-## Submission
-
-Submit:
-
-- A github repository link to your implementation. As specified earlier, you only need to implement 3 files for a successful implementation. We want the code to be minimal and readable.
-- **A short report:** Describe your implementation, identify the 8 datasets evaluated, provide experimental results and plots, answer the six discussion questions, and include the exact commands to reproduce your experiments.
-
-Good luck!
+The implementation lives in [`assignment2/minhash.py`](assignment2/minhash.py), [`assignment2/policy.py`](assignment2/policy.py), and [`assignment2/content.py`](assignment2/content.py). The datasets under `assignment2/datasets/` each have their own `env/INSTRUCTIONS.md` and verifier.
