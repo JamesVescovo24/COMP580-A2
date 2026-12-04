@@ -1,9 +1,0 @@
-dataset,configuration,tasks_expected,tasks_completed,tasks_passed,accuracy_pct,agent_invocations,task_reuses,tool_calls,model_requests,input_tokens,requests_missing_input_usage,content_processing_seconds,folded_outputs,tool_result_chars_saved,completion_seconds,history_index_build_seconds,task_lookup_seconds,task_index_update_seconds,resume_setup_seconds,interrupted_attempts,interrupted_seconds,total_active_seconds,accuracy_delta_pp,tool_call_savings_pct,model_request_savings_pct,input_token_savings_pct,time_savings_pct
-hosts,baseline,2,1,1,100.0,1,0,11,12,37497,0,0.0,0,0,8.792914000339806,0.0,0.0,0.0,0.0,11,745.7161224004813,754.5090364008211,,,,,
-hosts,task-only,2,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
-hosts,content-only,2,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
-hosts,combined,2,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
-ALL,baseline,2,1,1,100.0,1,0,11,12,37497,0,0.0,0,0,8.792914000339806,0.0,0.0,0.0,0.0,11,745.7161224004813,754.5090364008211,,,,,
-ALL,task-only,2,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
-ALL,content-only,2,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
-ALL,combined,2,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,

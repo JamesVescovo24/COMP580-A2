@@ -1,2 +1,0 @@
-dataset,configuration,tid,reason,elapsed_seconds,tool_calls,model_requests,input_tokens,requests_missing_input_usage,content_processing_seconds,folded_outputs,tool_result_chars_saved
-tickets,baseline,T-c24ed9,http_429,44.12249239999801,15,16,58991,1,0.0,0,0

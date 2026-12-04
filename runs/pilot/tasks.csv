@@ -1,2 +1,0 @@
-dataset,configuration,tid,sequence,passed,agent_invoked,reused_from,similarity,tool_calls,model_requests,input_tokens,requests_missing_input_usage,content_processing_seconds,folded_outputs,tool_result_chars_saved,elapsed_seconds,task_lookup_seconds,task_index_update_seconds
-hosts,baseline,T-f79c5b,1,True,True,,,11,12,37497,0,0.0,0,0,8.792914000339806,0.0,0.0

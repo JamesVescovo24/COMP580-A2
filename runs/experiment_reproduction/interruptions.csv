@@ -1,2 +1,0 @@
-dataset,configuration,tid,reason,elapsed_seconds,tool_calls,model_requests,input_tokens,requests_missing_input_usage,content_processing_seconds,folded_outputs,tool_result_chars_saved
-tickets,baseline,T-a1baca,http_429,61.707977400161326,17,18,78745,1,0.0,0,0

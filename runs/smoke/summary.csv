@@ -1,9 +1,0 @@
-dataset,configuration,tasks_expected,tasks_completed,tasks_passed,accuracy_pct,agent_invocations,task_reuses,tool_calls,model_requests,input_tokens,requests_missing_input_usage,content_processing_seconds,folded_outputs,tool_result_chars_saved,completion_seconds,history_index_build_seconds,task_lookup_seconds,task_index_update_seconds,resume_setup_seconds,interrupted_attempts,interrupted_seconds,total_active_seconds,accuracy_delta_pp,tool_call_savings_pct,model_request_savings_pct,input_token_savings_pct,time_savings_pct
-tickets,baseline,1,1,0,0.0,1,0,8,9,114496,0,0.0,0,0,6.108934899792075,0.0,0.0,0.0,0.0,1,44.12249239999801,50.231427299790084,0.0,0.0,0.0,0.0,0.0
-tickets,task-only,1,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
-tickets,content-only,1,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
-tickets,combined,1,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
-ALL,baseline,1,1,0,0.0,1,0,8,9,114496,0,0.0,0,0,6.108934899792075,0.0,0.0,0.0,0.0,1,44.12249239999801,50.231427299790084,0.0,0.0,0.0,0.0,0.0
-ALL,task-only,1,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
-ALL,content-only,1,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
-ALL,combined,1,0,0,,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0.0,0,0,0.0,,,,,
