@@ -1,0 +1,48 @@
+{
+  "history_index_build_seconds": 0.0,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "threads",
+      "configuration": "content-only",
+      "tid": "T-2c0301",
+      "reason": "http_429",
+      "elapsed_seconds": 39.14506882400019,
+      "tool_calls": 4,
+      "model_requests": 5,
+      "input_tokens": 8683,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.08153733900689986,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "threads",
+      "configuration": "content-only",
+      "tid": "T-17d605",
+      "reason": "http_429",
+      "elapsed_seconds": 44.902525555000466,
+      "tool_calls": 12,
+      "model_requests": 13,
+      "input_tokens": 44348,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.08199517300818115,
+      "folded_outputs": 2,
+      "tool_result_chars_saved": 2284
+    },
+    {
+      "dataset": "threads",
+      "configuration": "content-only",
+      "tid": "T-194848",
+      "reason": "http_429",
+      "elapsed_seconds": 36.9557677460034,
+      "tool_calls": 1,
+      "model_requests": 2,
+      "input_tokens": 847,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.006142467995232437,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "dataset": "threads",
+  "configuration": "combined",
+  "tid": "T-17d605",
+  "sequence": 3,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 17,
+  "model_requests": 18,
+  "input_tokens": 111885,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.11303947400301695,
+  "folded_outputs": 1,
+  "tool_result_chars_saved": 2203,
+  "elapsed_seconds": 28.806705057002546,
+  "task_lookup_seconds": 0.00045273300202097744,
+  "task_index_update_seconds": 0.0005150739962118678
+}

@@ -1,0 +1,20 @@
+{
+  "history_index_build_seconds": 0.0,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "tickets",
+      "configuration": "baseline",
+      "tid": "T-a1baca",
+      "reason": "http_429",
+      "elapsed_seconds": 41.16085679399839,
+      "tool_calls": 6,
+      "model_requests": 7,
+      "input_tokens": 17991,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}

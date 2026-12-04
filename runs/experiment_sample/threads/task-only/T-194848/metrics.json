@@ -1,0 +1,20 @@
+{
+  "dataset": "threads",
+  "configuration": "task-only",
+  "tid": "T-194848",
+  "sequence": 5,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 12,
+  "model_requests": 13,
+  "input_tokens": 106932,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.0,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 14.228351213998394,
+  "task_lookup_seconds": 0.00016765700274845585,
+  "task_index_update_seconds": 0.0003475260018603876
+}
