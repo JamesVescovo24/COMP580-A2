@@ -1,0 +1,20 @@
+{
+  "dataset": "logs",
+  "configuration": "task-only",
+  "tid": "T-539792",
+  "sequence": 1,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 9,
+  "model_requests": 10,
+  "input_tokens": 46678,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.0,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 16.528063427002053,
+  "task_lookup_seconds": 0.0035178640027879737,
+  "task_index_update_seconds": 0.0005855449999216944
+}

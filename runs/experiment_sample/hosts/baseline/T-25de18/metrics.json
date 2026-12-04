@@ -1,0 +1,20 @@
+{
+  "dataset": "hosts",
+  "configuration": "baseline",
+  "tid": "T-25de18",
+  "sequence": 3,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 8,
+  "model_requests": 9,
+  "input_tokens": 51946,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.0,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 12.436313081001572,
+  "task_lookup_seconds": 0.0,
+  "task_index_update_seconds": 0.0
+}

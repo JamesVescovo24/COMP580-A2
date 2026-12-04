@@ -1,0 +1,20 @@
+{
+  "dataset": "code",
+  "configuration": "combined",
+  "tid": "T-17d305",
+  "sequence": 4,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 12,
+  "model_requests": 13,
+  "input_tokens": 127214,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.11754737600131193,
+  "folded_outputs": 1,
+  "tool_result_chars_saved": 1426,
+  "elapsed_seconds": 30.41301138400013,
+  "task_lookup_seconds": 0.00025957400066545233,
+  "task_index_update_seconds": 0.00023632700322195888
+}

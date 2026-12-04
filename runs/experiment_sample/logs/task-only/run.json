@@ -1,0 +1,20 @@
+{
+  "history_index_build_seconds": 0.08339497599808965,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "logs",
+      "configuration": "task-only",
+      "tid": "T-539792",
+      "reason": "http_429",
+      "elapsed_seconds": 41.55635095399339,
+      "tool_calls": 8,
+      "model_requests": 9,
+      "input_tokens": 26209,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}

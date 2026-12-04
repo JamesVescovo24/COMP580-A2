@@ -1,0 +1,20 @@
+{
+  "dataset": "configs",
+  "configuration": "combined",
+  "tid": "T-1344eb",
+  "sequence": 2,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 11,
+  "model_requests": 12,
+  "input_tokens": 39693,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.05533678101346595,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 16.08111727800133,
+  "task_lookup_seconds": 0.0002821279995259829,
+  "task_index_update_seconds": 0.0003764329958357848
+}

@@ -1,0 +1,76 @@
+{
+  "history_index_build_seconds": 0.0,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "code",
+      "configuration": "baseline",
+      "tid": "T-b372a7",
+      "reason": "http_429",
+      "elapsed_seconds": 69.56675099800486,
+      "tool_calls": 4,
+      "model_requests": 5,
+      "input_tokens": 6711,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "code",
+      "configuration": "baseline",
+      "tid": "T-b372a7",
+      "reason": "http_429",
+      "elapsed_seconds": 35.61716847700154,
+      "tool_calls": 0,
+      "model_requests": 1,
+      "input_tokens": 0,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "code",
+      "configuration": "baseline",
+      "tid": "T-b372a7",
+      "reason": "http_429",
+      "elapsed_seconds": 35.53741833400272,
+      "tool_calls": 0,
+      "model_requests": 1,
+      "input_tokens": 0,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "code",
+      "configuration": "baseline",
+      "tid": "T-b372a7",
+      "reason": "http_429",
+      "elapsed_seconds": 33.56678916099918,
+      "tool_calls": 1,
+      "model_requests": 2,
+      "input_tokens": 847,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "code",
+      "configuration": "baseline",
+      "tid": "T-2a13d0",
+      "reason": "http_429",
+      "elapsed_seconds": 37.513537746999646,
+      "tool_calls": 5,
+      "model_requests": 6,
+      "input_tokens": 9642,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+dataset,configuration,tid,sequence,passed,agent_invoked,reused_from,similarity,tool_calls,model_requests,input_tokens,requests_missing_input_usage,content_processing_seconds,folded_outputs,tool_result_chars_saved,elapsed_seconds,task_lookup_seconds,task_index_update_seconds
+tickets,baseline,T-c24ed9,1,False,True,,,9,10,117959,0,0.0,0,0,56.73766200011596,0.0,0.0

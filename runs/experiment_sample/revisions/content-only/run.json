@@ -1,0 +1,34 @@
+{
+  "history_index_build_seconds": 0.0,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "revisions",
+      "configuration": "content-only",
+      "tid": "T-73df3b",
+      "reason": "http_429",
+      "elapsed_seconds": 37.21174462199997,
+      "tool_calls": 5,
+      "model_requests": 6,
+      "input_tokens": 18542,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.12935687298886478,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "revisions",
+      "configuration": "content-only",
+      "tid": "T-e44ab3",
+      "reason": "http_429",
+      "elapsed_seconds": 42.4874385899966,
+      "tool_calls": 10,
+      "model_requests": 11,
+      "input_tokens": 30331,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.061696284006757196,
+      "folded_outputs": 1,
+      "tool_result_chars_saved": 1460
+    }
+  ]
+}

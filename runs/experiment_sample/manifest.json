@@ -1,0 +1,116 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "Read INSTRUCTIONS.md and task.json, then solve the task and write answer.json.",
+  "task_threshold": 0.8,
+  "content_threshold": 0.7,
+  "configurations": {
+    "baseline": [
+      false,
+      false
+    ],
+    "task-only": [
+      true,
+      false
+    ],
+    "content-only": [
+      false,
+      true
+    ],
+    "combined": [
+      true,
+      true
+    ]
+  },
+  "implementation_sha256": "413b9b105097b0e60d7257c7bd3faaa95cdeaee784cb8bca5273acc03cd17e3c",
+  "harness_sha256": "c68668d2beb568529faecbaa2ac97683cdb0494b9e98ef0a52c3119ee81241d4",
+  "datasets": {
+    "tickets": {
+      "path": "/mnt/c/Users/jgves/Documents/Coding/Prob/A2/Assignment2_COMP_580/assignment2/datasets/tickets",
+      "task_ids": [
+        "T-c24ed9",
+        "T-a1baca",
+        "T-53f313",
+        "T-f7c48c",
+        "T-295009"
+      ],
+      "public_inputs_sha256": "bac3d369d7fd258750649e78940479e12dfef53c84a9b8f663516f71c2e74b2e"
+    },
+    "citations": {
+      "path": "/mnt/c/Users/jgves/Documents/Coding/Prob/A2/Assignment2_COMP_580/assignment2/datasets/citations",
+      "task_ids": [
+        "T-6aebce",
+        "T-aeee29",
+        "T-3f588b",
+        "T-52023e",
+        "T-4620e4"
+      ],
+      "public_inputs_sha256": "682e9e2eee7e3e25fc33f01120a7041e97322c7a6b19d0246e350ccf96177858"
+    },
+    "hosts": {
+      "path": "/mnt/c/Users/jgves/Documents/Coding/Prob/A2/Assignment2_COMP_580/assignment2/datasets/hosts",
+      "task_ids": [
+        "T-f79c5b",
+        "T-cfd279",
+        "T-25de18",
+        "T-9ad237",
+        "T-bae5fa"
+      ],
+      "public_inputs_sha256": "7307da2bc3ad598e4e882c287479bbfd942a5e816e8a1511f5764886327c294a"
+    },
+    "configs": {
+      "path": "/mnt/c/Users/jgves/Documents/Coding/Prob/A2/Assignment2_COMP_580/assignment2/datasets/configs",
+      "task_ids": [
+        "T-b06652",
+        "T-1344eb",
+        "T-025f77",
+        "T-4885f6",
+        "T-c78125"
+      ],
+      "public_inputs_sha256": "5648b61afb6f63c088e78dbccef4c02491d73b92d17e8e2abee694efa9ca35f4"
+    },
+    "code": {
+      "path": "/mnt/c/Users/jgves/Documents/Coding/Prob/A2/Assignment2_COMP_580/assignment2/datasets/code",
+      "task_ids": [
+        "T-1429da",
+        "T-b372a7",
+        "T-2a13d0",
+        "T-17d305",
+        "T-b94ebe"
+      ],
+      "public_inputs_sha256": "7d65cae4d57a542b1d34da7fdb812c4c6b5c52d53f2f62adf4fb3e5a35f4ce0b"
+    },
+    "threads": {
+      "path": "/mnt/c/Users/jgves/Documents/Coding/Prob/A2/Assignment2_COMP_580/assignment2/datasets/threads",
+      "task_ids": [
+        "T-2c0301",
+        "T-3a49c4",
+        "T-17d605",
+        "T-327dd6",
+        "T-194848"
+      ],
+      "public_inputs_sha256": "791654de2587ef488f793eecc3e3577aaa4c159e9befc2db84533cf6dec35e15"
+    },
+    "revisions": {
+      "path": "/mnt/c/Users/jgves/Documents/Coding/Prob/A2/Assignment2_COMP_580/assignment2/datasets/revisions",
+      "task_ids": [
+        "T-73df3b",
+        "T-eeb8ed",
+        "T-5e8199",
+        "T-e44ab3",
+        "T-64658e"
+      ],
+      "public_inputs_sha256": "1c59ac7905c48982ca7976b7f8a9e59afb828c7a87027ac11f1b2cea819ed36c"
+    },
+    "logs": {
+      "path": "/mnt/c/Users/jgves/Documents/Coding/Prob/A2/Assignment2_COMP_580/assignment2/datasets/logs",
+      "task_ids": [
+        "T-539792",
+        "T-28a408",
+        "T-79218e",
+        "T-7504a1",
+        "T-4f107c"
+      ],
+      "public_inputs_sha256": "5c0de067a1be1f9b3210309cd84a8e1ee15efcc67fc668c9ce9f67614dcc9ee1"
+    }
+  }
+}

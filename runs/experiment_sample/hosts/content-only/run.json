@@ -1,0 +1,20 @@
+{
+  "history_index_build_seconds": 0.0,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "hosts",
+      "configuration": "content-only",
+      "tid": "T-9ad237",
+      "reason": "http_429",
+      "elapsed_seconds": 40.61729251500219,
+      "tool_calls": 7,
+      "model_requests": 8,
+      "input_tokens": 34101,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.14670409400423523,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "dataset": "revisions",
+  "configuration": "combined",
+  "tid": "T-e44ab3",
+  "sequence": 4,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 15,
+  "model_requests": 16,
+  "input_tokens": 158533,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.24835795696708374,
+  "folded_outputs": 4,
+  "tool_result_chars_saved": 5308,
+  "elapsed_seconds": 32.97551933599607,
+  "task_lookup_seconds": 0.0005703960050595924,
+  "task_index_update_seconds": 0.0005135500032338314
+}

@@ -1,0 +1,62 @@
+{
+  "history_index_build_seconds": 0.0,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "citations",
+      "configuration": "baseline",
+      "tid": "T-aeee29",
+      "reason": "http_429",
+      "elapsed_seconds": 48.215299936999145,
+      "tool_calls": 15,
+      "model_requests": 16,
+      "input_tokens": 163237,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "citations",
+      "configuration": "baseline",
+      "tid": "T-aeee29",
+      "reason": "http_429",
+      "elapsed_seconds": 45.7380095869994,
+      "tool_calls": 21,
+      "model_requests": 22,
+      "input_tokens": 255666,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "citations",
+      "configuration": "baseline",
+      "tid": "T-4620e4",
+      "reason": "http_429",
+      "elapsed_seconds": 32.62952953099921,
+      "tool_calls": 3,
+      "model_requests": 4,
+      "input_tokens": 4372,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "citations",
+      "configuration": "baseline",
+      "tid": "T-4620e4",
+      "reason": "http_429",
+      "elapsed_seconds": 54.93384287700064,
+      "tool_calls": 17,
+      "model_requests": 18,
+      "input_tokens": 72258,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}

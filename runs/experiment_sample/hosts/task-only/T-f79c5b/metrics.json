@@ -1,0 +1,20 @@
+{
+  "dataset": "hosts",
+  "configuration": "task-only",
+  "tid": "T-f79c5b",
+  "sequence": 1,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 9,
+  "model_requests": 10,
+  "input_tokens": 32240,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.0,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 42.6818541620014,
+  "task_lookup_seconds": 0.0003237269993405789,
+  "task_index_update_seconds": 0.0017347489992971532
+}

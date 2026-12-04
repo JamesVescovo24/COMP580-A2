@@ -1,0 +1,20 @@
+{
+  "history_index_build_seconds": 0.20501974200305995,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "citations",
+      "configuration": "combined",
+      "tid": "T-52023e",
+      "reason": "http_429",
+      "elapsed_seconds": 46.516026591998525,
+      "tool_calls": 13,
+      "model_requests": 14,
+      "input_tokens": 47116,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.06581886100320844,
+      "folded_outputs": 1,
+      "tool_result_chars_saved": 1460
+    }
+  ]
+}

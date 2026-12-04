@@ -1,0 +1,20 @@
+{
+  "dataset": "code",
+  "configuration": "task-only",
+  "tid": "T-b372a7",
+  "sequence": 2,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 14,
+  "model_requests": 15,
+  "input_tokens": 181555,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.0,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 15.743414198004757,
+  "task_lookup_seconds": 0.0003086970027652569,
+  "task_index_update_seconds": 0.00026104500284418464
+}

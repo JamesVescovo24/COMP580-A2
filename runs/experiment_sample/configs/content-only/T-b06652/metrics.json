@@ -1,0 +1,20 @@
+{
+  "dataset": "configs",
+  "configuration": "content-only",
+  "tid": "T-b06652",
+  "sequence": 1,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 12,
+  "model_requests": 13,
+  "input_tokens": 40122,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.05844149200129323,
+  "folded_outputs": 1,
+  "tool_result_chars_saved": 70,
+  "elapsed_seconds": 45.507123708994186,
+  "task_lookup_seconds": 0.0,
+  "task_index_update_seconds": 0.0
+}

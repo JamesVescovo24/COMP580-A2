@@ -1,0 +1,20 @@
+{
+  "dataset": "logs",
+  "configuration": "combined",
+  "tid": "T-7504a1",
+  "sequence": 4,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 15,
+  "model_requests": 16,
+  "input_tokens": 91416,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.06166401797963772,
+  "folded_outputs": 2,
+  "tool_result_chars_saved": 1943,
+  "elapsed_seconds": 47.0075423820017,
+  "task_lookup_seconds": 0.00031531500280834734,
+  "task_index_update_seconds": 0.0003474929981166497
+}

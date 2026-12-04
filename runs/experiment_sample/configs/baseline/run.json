@@ -1,0 +1,34 @@
+{
+  "history_index_build_seconds": 0.0,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "configs",
+      "configuration": "baseline",
+      "tid": "T-b06652",
+      "reason": "http_429",
+      "elapsed_seconds": 35.15381146100117,
+      "tool_calls": 2,
+      "model_requests": 3,
+      "input_tokens": 1842,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    },
+    {
+      "dataset": "configs",
+      "configuration": "baseline",
+      "tid": "T-4885f6",
+      "reason": "http_429",
+      "elapsed_seconds": 37.071208980996744,
+      "tool_calls": 3,
+      "model_requests": 4,
+      "input_tokens": 4085,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.0,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}

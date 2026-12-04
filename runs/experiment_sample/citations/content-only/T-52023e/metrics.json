@@ -1,0 +1,20 @@
+{
+  "dataset": "citations",
+  "configuration": "content-only",
+  "tid": "T-52023e",
+  "sequence": 4,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 15,
+  "model_requests": 16,
+  "input_tokens": 108860,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.036119232994678896,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 54.02664348700637,
+  "task_lookup_seconds": 0.0,
+  "task_index_update_seconds": 0.0
+}

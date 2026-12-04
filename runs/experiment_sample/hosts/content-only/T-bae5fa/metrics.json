@@ -1,0 +1,20 @@
+{
+  "dataset": "hosts",
+  "configuration": "content-only",
+  "tid": "T-bae5fa",
+  "sequence": 5,
+  "passed": true,
+  "agent_invoked": true,
+  "reused_from": null,
+  "similarity": null,
+  "tool_calls": 7,
+  "model_requests": 8,
+  "input_tokens": 21811,
+  "requests_missing_input_usage": 0,
+  "content_processing_seconds": 0.04487930399773177,
+  "folded_outputs": 0,
+  "tool_result_chars_saved": 0,
+  "elapsed_seconds": 26.43993937799678,
+  "task_lookup_seconds": 0.0,
+  "task_index_update_seconds": 0.0
+}

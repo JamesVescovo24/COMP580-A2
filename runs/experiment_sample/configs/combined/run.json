@@ -1,0 +1,20 @@
+{
+  "history_index_build_seconds": 0.058454467995034065,
+  "resume_setup_seconds": 0.0,
+  "interruptions": [
+    {
+      "dataset": "configs",
+      "configuration": "combined",
+      "tid": "T-1344eb",
+      "reason": "http_429",
+      "elapsed_seconds": 35.422526835995086,
+      "tool_calls": 2,
+      "model_requests": 3,
+      "input_tokens": 1831,
+      "requests_missing_input_usage": 1,
+      "content_processing_seconds": 0.023633795994101092,
+      "folded_outputs": 0,
+      "tool_result_chars_saved": 0
+    }
+  ]
+}
